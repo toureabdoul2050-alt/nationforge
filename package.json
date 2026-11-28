@@ -1,0 +1,13 @@
+{
+  "name": "nationforge",
+  "version": "1.0.0",
+  "description": "Procedural continent generator and 400-year nation-building simulation that runs entirely in the browser.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "start": "npx --yes serve -l 8080 .",
+    "chronicle": "node cli.js"
+  },
+  "engines": { "node": ">=18" }
+}

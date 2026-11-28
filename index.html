@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nationforge: a nation from 1620 to 2040, simulated</title>
+  <meta name="description" content="Generate a continent and watch a nation grow on it from the first colony in 1620 to the automated, spacefaring federation of 2040: settlements, states, railroads, highways and a written chronicle.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1020'/%3E%3Cpath d='M6 22l6-9 5 6 4-5 5 8z' fill='%2322d3ee'/%3E%3Ccircle cx='22' cy='9' r='3' fill='%23f5a524'/%3E%3C/svg%3E">
+  <meta name="repo" content="https://github.com/toureabdoul2050-alt/nationforge">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0b1020"/><path d="M6 22l6-9 5 6 4-5 5 8z" fill="#22d3ee"/><circle cx="22" cy="9" r="3" fill="#f5a524"/></svg>
+      <span>Nationforge</span>
+    </div>
+    <form id="seedForm" class="seed">
+      <label for="seed">Seed</label>
+      <input id="seed" spellcheck="false" autocomplete="off">
+      <button type="button" id="dice" title="Random seed">⟳</button>
+      <button type="submit" class="primary">Generate</button>
+    </form>
+    <div class="controls">
+      <button id="play" class="primary wide">Play</button>
+      <select id="speed" title="Years per second">
+        <option value="2">2 yr/s</option>
+        <option value="6" selected>6 yr/s</option>
+        <option value="15">15 yr/s</option>
+        <option value="40">40 yr/s</option>
+        <option value="999">Max</option>
+      </select>
+      <button id="toEnd" title="Simulate to 2040">Skip to 2040</button>
+      <button id="export" title="Save map as PNG">Export map</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="mapwrap">
+      <div class="mapframe">
+        <canvas id="map"></canvas>
+        <div id="tooltip" class="tooltip" hidden></div>
+        <div id="overlay" class="overlay" hidden><div class="spinner"></div><span id="overlayText">Generating continent…</span></div>
+      </div>
+      <div class="legend">
+        <label><input type="checkbox" data-layer="territory" checked> Territory</label>
+        <label><input type="checkbox" data-layer="roads" checked> Network</label>
+        <label><input type="checkbox" data-layer="rivers" checked> Rivers</label>
+        <label><input type="checkbox" data-layer="labels" checked> Labels</label>
+        <span class="sep"></span>
+        <span class="key"><i class="k-trail"></i>Trail</span>
+        <span class="key"><i class="k-road"></i>Road</span>
+        <span class="key"><i class="k-rail"></i>Railroad</span>
+        <span class="key"><i class="k-hw"></i>Highway</span>
+        <span class="key"><i class="k-mag"></i>Maglev</span>
+        <span class="key"><i class="k-air"></i>Air taxi</span>
+        <span class="key"><i class="k-cap">☆</i>Capital</span>
+      </div>
+      <input id="timeline" type="range" min="1620" max="2040" value="1620" disabled aria-label="Timeline">
+    </section>
+
+    <aside class="panel">
+      <div class="nation">
+        <div class="eyebrow" id="era">Colonial era</div>
+        <h1 id="nationName">Unnamed colonies</h1>
+        <div class="year" id="year">1620</div>
+      </div>
+      <div class="stats">
+        <div><span>Population</span><b id="sPop">0</b></div>
+        <div><span>Settlements</span><b id="sCities">0</b></div>
+        <div><span>States</span><b id="sStates">0</b></div>
+        <div><span>Economy</span><b id="sGdp">$0</b></div>
+        <div><span>Roads</span><b id="sRoad">0 km</b></div>
+        <div><span>Railroads</span><b id="sRail">0 km</b></div>
+        <div class="future"><span>AI adoption</span><b id="sAi">0%</b></div>
+        <div class="future"><span>Robots</span><b id="sRobots">0</b></div>
+      </div>
+      <canvas id="chart" width="640" height="200"></canvas>
+
+      <div id="inspector" class="inspector" hidden></div>
+
+      <h2>Chronicle</h2>
+      <ol id="chronicle" class="chronicle"></ol>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    Same seed, same history. Share a world with its URL. <a href="https://github.com/" id="repoLink">Source</a>
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
